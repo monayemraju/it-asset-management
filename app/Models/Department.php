@@ -11,8 +11,8 @@ class Department extends Model
         'description',
     ];
 
-    // public function assets()
-    // {
-    //     return $this->hasMany(Asset::class);
-    // }
+    public function employees()
+    {
+        return $this->hasMany(Employee::class);
+    }
 }

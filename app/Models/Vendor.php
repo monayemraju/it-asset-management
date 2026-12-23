@@ -13,4 +13,21 @@ class Vendor extends Model
         'address',
         'contact_person',
     ];
+
+    public function assets()
+    {
+            return $this->hasMany(Asset::class);
+    }
+
+    public function purchases()
+    {
+        return $this->hasMany(Purchase::class);
+    }
+
+    public function maintenanceRecords()
+    {
+        return $this->hasMany(MaintenanceRecord::class);
+    }
+
+    
 }

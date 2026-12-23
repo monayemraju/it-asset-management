@@ -10,4 +10,14 @@ class AssetCategory extends Model
         'name',
         'description',
     ];
+
+    public function purchaseItems()
+    {
+        return $this->hasMany(PurchaseItem::class);
+    }
+
+    public function assets()
+    {
+        return $this->hasMany(Asset::class);
+    }
 }

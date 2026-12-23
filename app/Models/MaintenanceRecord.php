@@ -16,4 +16,21 @@ class MaintenanceRecord extends Model
         'maintenance_date',
         'status',
     ];
+
+    public function vendor()
+    {
+        return $this->belongsTo(Vendor::class);
+    }
+
+    public function asset()
+    {
+        return $this->belongsTo(Asset::class);
+    }
+
+    public function performedBy()
+    {
+        return $this->belongsTo(User::class, 'performed_by');
+    }
+
+
 }

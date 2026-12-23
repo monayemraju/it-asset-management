@@ -15,4 +15,14 @@ class Purchase extends Model
         'unit_price',
         'subtotal',
     ];
+
+    public function vendor()
+    {
+        return $this->belongsTo(Vendor::class);
+    }
+
+    public function items()
+    {
+        return $this->hasMany(PurchaseItem::class);
+    }
 }

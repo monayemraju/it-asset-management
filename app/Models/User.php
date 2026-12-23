@@ -29,4 +29,24 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function employees()
+    {
+        return $this->hasOne(Employee::class);
+    }
+
+    public function assignmentsCreated()
+    {
+        return $this->hasMany(AssetAssignment::class, 'assigned_by');
+    }
+
+    public function assignedTickets()
+    {
+        return $this->hasMany(Ticket::class, 'assigned_to');
+    }
+
+    public function maintenanceRecords()
+    {
+        return $this->hasMany(MaintenanceRecord::class, 'performed_by');
+    }
 }

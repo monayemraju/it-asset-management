@@ -15,4 +15,19 @@ class PurchaseItem extends Model
         'notes',
     ];
 
+    public function purchase()
+    {
+        return $this->belongsTo(Purchase::class);
+    }
+
+    public function category()
+    {
+        return $this->belongsTo(AssetCategory::class);
+    }
+
+    public function asset()
+    {
+        return $this->belongsTo(Asset::class);
+    }
+
 }
