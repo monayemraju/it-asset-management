@@ -13,11 +13,11 @@ class AssetCategory extends Model
 
     public function purchaseItems()
     {
-        return $this->hasMany(PurchaseItem::class);
+        return $this->hasMany(PurchaseItem::class, 'category_id');
     }
 
     public function assets()
     {
-        return $this->hasMany(Asset::class);
+        return $this->hasMany(Asset::class, 'category_id');
     }
 }

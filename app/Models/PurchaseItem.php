@@ -6,18 +6,20 @@ use Illuminate\Database\Eloquent\Model;
 
 class PurchaseItem extends Model
 {
+
     protected $fillable = [
-        'vendor_id',
-        'purchase_number',
-        'purchase_date',
-        'total_amount',
-        'status',
-        'notes',
+        'purchase_id',
+        'category_id',
+        'asset_id',
+        'item_name',
+        'quantity',
+        'unit_price',
+        'subtotal',
     ];
 
     public function purchase()
     {
-        return $this->belongsTo(Purchase::class);
+        return $this->belongsTo(Purchase::class, 'category_id');
     }
 
     public function category()
